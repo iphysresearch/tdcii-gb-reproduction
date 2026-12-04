@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tdcii-gb-reproduction"
+version = "0.1.0"
+description = "Reproduce two Galactic-binary catalog experiments from Taiji Data Challenge II"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = [
+    "h5py>=3.11,<4",
+    "matplotlib>=3.9,<4",
+    "numpy>=1.26.4,<3",
+    "scipy>=1.11,<2",
+    "tqdm>=4.66,<5",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab>=4.3,<5", "ipykernel>=6,<8"]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+tdcii-run = "tdcii_gb.pipeline:main"
+tdcii-snapshot = "tdcii_gb.snapshot:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

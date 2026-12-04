@@ -1,0 +1,21 @@
+{
+  "profile": "full",
+  "cadence_s": 5,
+  "seed": 2026,
+  "use_gpu": true,
+  "gpu_device": 0,
+  "snr_min": 7,
+  "wave_batch_size": 20000,
+  "oversample": 1,
+  "kappa": 0.95,
+  "tolerance": 1e-07,
+  "max_sources": null,
+  "duration_s": 31558140,
+  "noise_workers": 12,
+  "median_bins": 2000,
+  "max_iterations": 1000,
+  "dataset_doi": "10.5281/zenodo.17538642",
+  "catalog_in_archive": "ComponentParameters/TDCII1.1/GB_Catalog_Alternative.npy",
+  "hardware": "NVIDIA RTX A6000",
+  "provenance": "Archived full research run; iteration catalogs reproduced with the public subtraction module."
+}

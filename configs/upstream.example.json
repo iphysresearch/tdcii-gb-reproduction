@@ -1,0 +1,37 @@
+{
+  "paths": {
+    "catalog": "../local_data/GB_Catalog_Alternative.npy",
+    "triangle_root": "../third_party/Triangle-Simulator",
+    "orbit": "../third_party/Triangle-Simulator/OrbitData/MicroSateOrbitEclipticTCB",
+    "runs_root": "../runs",
+    "noise_psd": null
+  },
+  "common": {
+    "cadence_s": 5,
+    "seed": 2026,
+    "use_gpu": false,
+    "gpu_device": 0,
+    "snr_min": 7,
+    "wave_batch_size": 5000,
+    "oversample": 1,
+    "kappa": 0.95,
+    "tolerance": 1e-7
+  },
+  "profiles": {
+    "pilot": {
+      "max_sources": 20000,
+      "duration_s": 691200,
+      "noise_workers": 2,
+      "median_bins": 128,
+      "max_iterations": 10
+    },
+    "full": {
+      "max_sources": null,
+      "duration_s": 31558140,
+      "noise_workers": 12,
+      "median_bins": 2000,
+      "wave_batch_size": 20000,
+      "max_iterations": 1000
+    }
+  }
+}

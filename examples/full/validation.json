@@ -1,0 +1,14 @@
+{
+  "catalog_rows": 45798127,
+  "tdi_frequency_bins": 3155815,
+  "hdf5_bytes": 4680347776,
+  "hdf5_sha256": "230778f64a9fdc3a8b0382b254d6cb9a41f35fe6297ac5008a9c38208b52f4e2",
+  "duplicate_subtractions_across_rounds": 0,
+  "all_subtractions_in_initial_catalog": true,
+  "source_counts_f0_ge_10_mHz": {
+    "injected": 995,
+    "snr_ge_threshold": 995,
+    "resolved_iter1": 995,
+    "frequency_matched_iter1": 995
+  }
+}
