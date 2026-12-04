@@ -20,7 +20,12 @@ jupyter lab notebooks/TDCII_GB_reproduction.ipynb
 ## 两张图的含义
 
 1. **自适应频率窗口。** 三组计数共用同一套窗口边界。蓝色是全部注入源，绿色是相对仪器噪声满足 SNR ≥ 7 的源，红色是第一轮实际扣除的源。源表存的是 SNR 的平方，绿色按 `snr2 >= 49` 筛选。窗口宽度考虑随频率变化的展宽和观测期间的频漂。核对 10 mHz 高频覆盖时，用相同频率门槛对注入源与扣除源逐一匹配。
+
+   ![全量运行的自适应频率窗口计数图，展示注入源、SNR ≥ 7 的源和第一轮扣除的源](examples/full/results/01_frequency_windows.png)
+
 2. **逐轮累计扣除。** 水平虚线表示第 0 轮初筛候选总数。累计曲线从第 1 轮开始，只累加每轮新增扣除的源。每轮扣除后，以残余 A/E/T 频谱更新噪声估计，再筛选下一轮候选。
+
+   ![全量运行的逐轮累计扣除曲线，截至第 53 轮累计扣除 19,025 个源](examples/full/results/02_cumulative_subtraction.png)
 
 计算全程使用注入星表中已知的波形参数。图中的“可分辨”指星表模板达到阈值并被扣除，计数反映给定源参数时的回收情况。
 
@@ -88,7 +93,7 @@ tdcii-snapshot \
 
 原研究流程在 NVIDIA RTX A6000 上使用随机种子 `2026` 生成这套参考结果。用同一份仪器噪声 PSD，本仓库从原始星表重新生成了全量 HDF5，分箱计数和 54 份目录（初筛候选加后续 53 轮）均与参考运行一致。第 53 轮新增扣除为零，满足停止条件。历史截图来自更早的运行，噪声种子没有留存。
 
-[频率窗口图](examples/full/results/01_frequency_windows.png) · [累计扣除图](examples/full/results/02_cumulative_subtraction.png) · [逐轮计数 CSV](examples/full/iteration_counts.csv) · [校验摘要](examples/full/validation.json)
+[逐轮计数 CSV](examples/full/iteration_counts.csv) · [校验摘要](examples/full/validation.json)
 
 ## 目录结构
 

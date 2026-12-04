@@ -20,7 +20,12 @@ In JupyterLab, select **Run All Cells** to redraw the saved full run. Point `UPS
 ## What the figures measure
 
 1. **Adaptive frequency windows.** The three series share the same bin edges. Blue counts all injected sources. Green counts sources with instrument-noise SNR ≥ 7, implemented as `snr2 >= 49` because the table stores the squared SNR. Red counts sources actually subtracted in iteration 1. The bin width accounts for frequency-dependent broadening and the drift over the observing span. Coverage at 10 mHz is measured by matching individual injected and subtracted frequencies above the same cutoff.
+
+   ![Full-run counts per adaptive frequency window for injected sources, sources with SNR ≥ 7, and iteration 1 subtractions](examples/full/results/01_frequency_windows.png)
+
 2. **Cumulative subtraction.** The dashed horizontal line shows the size of the candidate pool at iteration 0. The curve adds only newly subtracted sources from iteration 1 onward. After each subtraction, the residual A/E/T spectra update the noise estimate used to select the next sources.
+
+   ![Full-run cumulative subtraction curve reaching 19,025 sources by round 53](examples/full/results/02_cumulative_subtraction.png)
 
 The calculation uses fixed waveform parameters from the injection catalog. In these figures, a source is resolved when its catalog template passes the threshold and is subtracted. The counts describe recovery in this catalog-conditioned experiment.
 
@@ -88,7 +93,7 @@ The command writes `frequency_counts.npz` and `iteration_counts.csv` for the plo
 
 The source research workflow produced this reference on an NVIDIA RTX A6000 with seed `2026`. With its saved instrument PSD, this repository regenerated the full HDF5 from the raw catalog and reproduced all frequency counts and all 54 iteration catalogs (initial candidates plus 53 rounds) exactly. Round 53 added zero sources and met the stopping criterion. The historical screenshots came from earlier runs with an unrecorded noise seed.
 
-[Frequency-window figure](examples/full/results/01_frequency_windows.png) · [Cumulative-subtraction figure](examples/full/results/02_cumulative_subtraction.png) · [Per-round CSV](examples/full/iteration_counts.csv) · [Validation summary](examples/full/validation.json)
+[Per-round CSV](examples/full/iteration_counts.csv) · [Validation summary](examples/full/validation.json)
 
 ## Repository layout
 
